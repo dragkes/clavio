@@ -1,9 +1,8 @@
 # Clavio privacy
 
-Clavio needs to be **activated** once per computer (free), and renews that licence automatically about once a
-year - see *Activation* below. Apart from that, **nothing is sent anywhere unless you agree to it**, with two
-separate switches in *Settings > Account and privacy*. Both are **off**
-until you tick them:
+Clavio needs to be **activated** once per computer (free), and checks the licence online automatically about every
+2 days (at least every 3 days) - see *Activation* below. Apart from that, **nothing is sent anywhere unless you agree
+to it**, with two separate switches in *Settings > Account and privacy*. Both are **off** until you tick them:
 
 - **Send crash reports** - errors, whether runs end in a crash, and how long a few steps take (Sentry)
 - **Send anonymous usage statistics** - counts of screens and features used and how smoothly the app runs (Aptabase)
@@ -39,7 +38,7 @@ Numbers are never sent raw, only as a step ("bucket"), for example `1-2s`.
 |---|---|
 | `app_started` | `ui`: web; `start` (how long the start took): <1s, 1-2s, 2-4s, 4-8s, 8-16s, 16s+; `theme`: light / dark; `build`: source / packaged; `channel` (how Clavio was installed): source, windows_installer, windows_portable, microsoft_store, macos_dmg, mac_app_store, linux_appimage, linux_deb, linux_tarball, flatpak, snap, unknown |
 | `screen_view` | `screen`: home, library, learn (and its path, reading, sight, test, ear, scales, rhythm screens), play (and recordings, tools), practice, devices, welcome, find, settings, other - the screen's name only |
-| `feature_used` | `name`: one of the app's feature names (for example `loop`, `hands`, `follow_playback`, `activity_bar`, `volume`, `band`, `recording`, `layers_split`, `rhythm_drill`, `sight_test`, `note_reading`, `ear_training`, `scales`, `learning_path`, `key_lights`, `suggestion_applied`), at most once per run each; the full list is in the app. Only the name: never a volume level, a take, a chord, a key or what the activity bar showed |
+| `feature_used` | `name`: one of the app's feature names (for example `loop`, `hands`, `follow_playback`, `activity_bar`, `volume`, `band`, `recording`, `layers_split`, `rhythm_drill`, `sight_test`, `note_reading`, `ear_training`, `scales`, `learning_path`, `key_lights`, `suggestion_applied`, `tour_finished`, `tour_skipped`), at most once per run each; the full list is in the app. Only the name: never a volume level, a take, a chord, a key or what the activity bar showed |
 | `piece_opened` | `type`: midi, musicxml, mscz, other; `parts`: 1, 2, 3-4, 5+ |
 | `practice_perf` | `fps`: <20, 20-29, 30-44, 45-54, 55+; `work_p95` (Clavio's own drawing time per frame): <2ms, 2-4ms, 4-8ms, 8-16ms, 16ms+; `renderer`: webgl, canvas, none - at most every two minutes |
 | `session_ended` | `ui`: web; `length`: <1m, 1-5m, 5-15m, 15-30m, 30-60m, 1-2h, 2h+ |
@@ -74,16 +73,20 @@ The same error is sent once per ten minutes, at most 20 crash reports (and 10 in
 
 ## Local diagnostics (no consent needed, never sent)
 
-- A **performance log** on your computer, `logs/performance.log` in Clavio's data folder (at most about 1 MB,
+- A **performance log** on your computer, `performance.log` in Clavio's log folder (Windows `%LOCALAPPDATA%\Clavio\logs`, macOS `~/Library/Logs/Clavio`, Linux `~/.local/state/clavio/logs`; next to the data when you use your own data folder; at most about 1 MB,
   older parts are deleted), with the same measurements as above.
 - **Copy diagnostics** in *Settings > About* copies a short report - version, system, sound and MIDI state,
   recent measurements and errors, how Clavio was installed - with the same placeholders instead of personal data. Nothing is sent: you can
   read it and, if you want, paste it into an e-mail to support.
 
+- **Send feedback** (*Settings > About*, the *More* menu, the Help menu) opens your own e-mail program with a message
+  to support@kaidadrg.xyz that you can read and edit; the diagnostics report is added only if you tick it. Clavio
+  sends nothing itself, and nothing goes to the crash-report or statistics services.
+
 ## Activation (required)
 
-The app does not run without a licence for the computer it is installed on. To get one (and to renew it,
-about once a year, automatically) it sends the Clavio activation service:
+The app does not run without a licence for the computer it is installed on. To get one (and to check it in,
+automatically, about every 2 days and at least every 3 days) it sends the Clavio activation service:
 
 - an anonymous code of the computer: a one-way SHA-256 hash of the operating system's installation id
   (Windows: MachineGuid; macOS: the platform UUID; Linux: machine-id) - the id itself never leaves the
@@ -94,7 +97,8 @@ about once a year, automatically) it sends the Clavio activation service:
 The service stores those, the licence number it issues and the dates of the first and last activation. It
 does not store your IP address (to stop abuse it counts requests per hour under a salted hash of the IP,
 which is deleted after two hours), and it never receives your name, e-mail, files or playing. The licence
-itself is kept on your computer and works offline until it expires.
+itself is kept on your computer and works offline for up to 3 days after the last successful check-in; after
+that Clavio asks you to connect to the internet (nothing on your computer is changed or deleted).
 
 ## What is never sent
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help
+    url: https://github.com/dragkes/clavio/discussions/categories/q-a
+    about: Ask how to do something or get help with your setup.
+  - name: Private support
+    url: mailto:support@kaidadrg.xyz
+    about: For licence or account questions, or anything you don't want to post publicly.

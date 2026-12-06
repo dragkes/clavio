@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Questions and help
-    url: https://github.com/dragkes/clavio/discussions/categories/q-a
-    about: Ask how to do something or get help with your setup.
-  - name: Private support
-    url: mailto:support@kaidadrg.xyz
-    about: For licence or account questions, or anything you don't want to post publicly.
+  - name: Private support (e-mail)
+    url: mailto:support@clavio.kaidadrg.xyz
+    about: Questions, licence or activation problems, or anything you would rather not post publicly.
+  - name: Write from the app
+    url: https://dragkes.github.io/clavio/faq/
+    about: In Clavio choose Help > Contact support. The FAQ may already have the answer.
+  - name: Security problem
+    url: https://github.com/dragkes/clavio/security/advisories/new
+    about: Please report vulnerabilities privately here, never in a public issue.

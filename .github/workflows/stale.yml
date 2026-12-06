@@ -1,0 +1,30 @@
+# Closes issues that wait for the reporter's answer for 30 days of inactivity. Only issues with the label
+# "waiting-for-reporter"; every other issue and every pull request is left alone. The label is the "stale" marker
+# itself (it is set by hand), so the action only does the closing. Any new comment after the label was set removes it
+# (the reporter answered, so nothing is waiting any more) and the issue stays open.
+name: stale
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/stale@4391f3da665fdf50b6810c1a66712fb9ba21aa93 # v11.0.0
+        with:
+          only-labels: waiting-for-reporter
+          stale-issue-label: waiting-for-reporter
+          days-before-issue-stale: -1          # no separate "stale" stage
+          days-before-issue-close: 30
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          close-issue-message: >
+            We have not heard back for 30 days, so we are closing this issue for now.
+            If the problem is still there, just reply and we will reopen it.

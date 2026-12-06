@@ -1,55 +1,78 @@
 name: Bug report
-description: Something in Clavio doesn't work as it should
-labels: [bug]
+description: Something in Clavio does not work the way you expect
+labels: ["type:bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report this. Please don't include personal information.
-        Tip: in Clavio, **Send feedback** can attach a diagnostics report (you choose whether to include it).
+        Thank you for taking the time to tell us! The more detail you give, the faster we can fix it.
+        Issues here are public. For anything private, please write to support@clavio.kaidadrg.xyz instead.
   - type: textarea
-    id: what
+    id: what-happened
     attributes:
       label: What happened?
-      description: What did you do, what did you expect, and what happened instead?
-      placeholder: "1. Open ...  2. Click ...  3. ..."
+      description: Tell us what you saw, in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do just before it happened?
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Clavio version
-      description: Settings > About (for example "0.4.0")
+      description: You can find it in the app under About (Help > About Clavio).
+      placeholder: "0.4.0"
     validations:
       required: true
   - type: dropdown
-    id: edition
-    attributes:
-      label: Edition
-      description: Settings > About shows it next to the version
-      options:
-        - Windows installer
-        - Windows portable
-        - Microsoft Store
-        - macOS
-        - Linux (deb)
-        - Linux (AppImage)
-        - Linux (tarball)
-        - Other / not sure
-    validations:
-      required: true
-  - type: input
     id: os
     attributes:
       label: Operating system
-      placeholder: "Windows 11 24H2 / macOS 15.2 / Ubuntu 24.04"
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
   - type: input
-    id: hardware
+    id: os-version
     attributes:
-      label: MIDI keyboard and audio device (if related)
-      placeholder: "e.g. Yamaha P-125 over USB, built-in speakers"
+      label: Operating system version
+      placeholder: "Windows 11 23H2, macOS 15.1, Ubuntu 24.04 ..."
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Keyboard or MIDI device
+      description: Optional. The make and model, if you were using one.
   - type: textarea
-    id: extra
+    id: diagnostics
     attributes:
-      label: Anything else?
-      description: Screenshots, a MIDI/MusicXML file that shows the problem, plugin name and version...
+      label: Diagnostics
+      description: |
+        Optional. In Clavio choose Copy diagnostics and paste the result here.
+        This issue is public, so please read the text first and remove anything private (names, paths with your user name, e-mail addresses).
+      render: text
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the existing issues and the Known issues list (in Clavio: Help > Known issues), and did not find this problem.
+          required: true

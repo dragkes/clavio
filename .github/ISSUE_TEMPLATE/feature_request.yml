@@ -1,7 +1,18 @@
-name: Idea or feature request
-description: Suggest something that would make Clavio better
-labels: [idea]
+name: Feature request
+description: Suggest an idea or an improvement
+labels: ["type:feature"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        We love hearing how Clavio could help you practise better. Thank you for sharing your idea!
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation or the problem, not only the solution.
+    validations:
+      required: true
   - type: textarea
     id: idea
     attributes:
@@ -9,7 +20,14 @@ body:
     validations:
       required: true
   - type: textarea
-    id: why
+    id: alternatives
     attributes:
-      label: Why would it help you?
-      description: What are you trying to practise or achieve?
+      label: What do you do today instead?
+      description: Optional. Any workaround or other app you use.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the existing issues and did not find this idea.
+          required: true

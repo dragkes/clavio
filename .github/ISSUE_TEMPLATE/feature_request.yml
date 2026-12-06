@@ -1,0 +1,15 @@
+name: Idea or feature request
+description: Suggest something that would make Clavio better
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Clavio to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+      description: What are you trying to practise or achieve?

@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in Clavio doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please don't include personal information.
+        Tip: in Clavio, **Send feedback** can attach a diagnostics report (you choose whether to include it).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: "1. Open ...  2. Click ...  3. ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Clavio version
+      description: Settings > About (for example "0.4.0")
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      description: Settings > About shows it next to the version
+      options:
+        - Windows installer
+        - Windows portable
+        - Microsoft Store
+        - macOS
+        - Linux (deb)
+        - Linux (AppImage)
+        - Linux (tarball)
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11 24H2 / macOS 15.2 / Ubuntu 24.04"
+  - type: input
+    id: hardware
+    attributes:
+      label: MIDI keyboard and audio device (if related)
+      placeholder: "e.g. Yamaha P-125 over USB, built-in speakers"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, a MIDI/MusicXML file that shows the problem, plugin name and version...
